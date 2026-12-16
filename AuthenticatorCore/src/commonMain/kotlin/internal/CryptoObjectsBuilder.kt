@@ -30,14 +30,11 @@ import com.infomaniak.multiplatform_authenticator.core.internal.webauthn.keyCose
 import io.ktor.utils.io.core.toByteArray
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import okio.ByteString.Companion.encodeUtf8
 import kotlin.io.encoding.Base64
-import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-@OptIn(ExperimentalUuidApi::class, ExperimentalSerializationApi::class)
 internal class CryptoObjectsBuilder {
 
     internal val base64UrlSafeNoPadding = Base64.UrlSafe.withPadding(Base64.PaddingOption.ABSENT)
