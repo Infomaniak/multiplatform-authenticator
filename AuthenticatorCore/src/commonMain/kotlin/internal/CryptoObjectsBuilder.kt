@@ -63,7 +63,7 @@ internal class CryptoObjectsBuilder {
             rpId = passkeysOptions.relyingParty.id,
             credentialId = rawId,
         )
-        val clientData = buildClientData(passkeysOptions.challenge)
+        val clientData = buildClientData(passkeysOptions.challenge, create = true)
 
         val attestationObject = createEncodedWebAuthnAttestationObject(
             fmt = "none",
@@ -93,8 +93,8 @@ internal class CryptoObjectsBuilder {
         )
     }
 
-    fun buildClientData(challenge: String): WebAuthnClientData = WebAuthnClientData(
-        type = "webauthn.create",
+    fun buildClientData(challenge: String, create: Boolean = false): WebAuthnClientData = WebAuthnClientData(
+        type = if (create) "webauthn.create" else "webauthn.get",
         challenge = challenge,
         origin = "https://infomaniak.ch",
         crossOrigin = false,
